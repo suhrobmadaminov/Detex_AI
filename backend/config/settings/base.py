@@ -190,9 +190,6 @@ CACHES = {
         'LOCATION': redis_url_for_database(REDIS_URL, 1, REDIS_SUPPORTS_DB_INDEXES),
         'TIMEOUT': 900,
         'KEY_PREFIX': 'detex:cache:default',
-        'OPTIONS': {
-            'MAX_ENTRIES': 10000,
-        },
     },
     'rate_limit': {
         'BACKEND': 'django.core.cache.backends.redis.RedisCache',
