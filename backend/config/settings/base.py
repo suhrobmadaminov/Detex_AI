@@ -12,6 +12,8 @@ from pathlib import Path
 import environ
 from django.core.exceptions import ImproperlyConfigured
 
+from config.redis_urls import redis_url_for_database
+
 BASE_DIR = Path(__file__).resolve().parent.parent.parent
 env = environ.Env()
 environ.Env.read_env(os.path.join(BASE_DIR.parent, '.env'))
@@ -180,25 +182,29 @@ DATABASES = {
 # CACHE (Redis)
 # ══════════════════════════════════════════
 REDIS_URL = env('REDIS_URL', default='redis://localhost:6379')
+REDIS_SUPPORTS_DB_INDEXES = env.bool('REDIS_SUPPORTS_DB_INDEXES', default=True)
 
 CACHES = {
     'default': {
         'BACKEND': 'django.core.cache.backends.redis.RedisCache',
-        'LOCATION': f'{REDIS_URL}/1',
+        'LOCATION': redis_url_for_database(REDIS_URL, 1, REDIS_SUPPORTS_DB_INDEXES),
         'TIMEOUT': 900,
+        'KEY_PREFIX': 'detex:cache:default',
         'OPTIONS': {
             'MAX_ENTRIES': 10000,
         },
     },
     'rate_limit': {
         'BACKEND': 'django.core.cache.backends.redis.RedisCache',
-        'LOCATION': f'{REDIS_URL}/3',
+        'LOCATION': redis_url_for_database(REDIS_URL, 3, REDIS_SUPPORTS_DB_INDEXES),
         'TIMEOUT': 60,
+        'KEY_PREFIX': 'detex:cache:rate-limit',
     },
     'sessions': {
         'BACKEND': 'django.core.cache.backends.redis.RedisCache',
-        'LOCATION': f'{REDIS_URL}/2',
+        'LOCATION': redis_url_for_database(REDIS_URL, 2, REDIS_SUPPORTS_DB_INDEXES),
         'TIMEOUT': 86400,
+        'KEY_PREFIX': 'detex:cache:sessions',
     },
 }
 
@@ -208,7 +214,10 @@ SESSION_CACHE_ALIAS = 'sessions'
 # ══════════════════════════════════════════
 # CELERY
 # ══════════════════════════════════════════
-CELERY_BROKER_URL = f'{REDIS_URL}/0'
+CELERY_BROKER_URL = redis_url_for_database(REDIS_URL, 0, REDIS_SUPPORTS_DB_INDEXES)
+CELERY_BROKER_TRANSPORT_OPTIONS = (
+    {} if REDIS_SUPPORTS_DB_INDEXES else {'global_keyprefix': 'detex:celery:'}
+)
 CELERY_RESULT_BACKEND = 'django-db'
 CELERY_BEAT_SCHEDULER = 'django_celery_beat.schedulers:DatabaseScheduler'
 CELERY_TASK_TRACK_STARTED = True
@@ -240,6 +249,7 @@ CHANNEL_LAYERS = {
         'BACKEND': 'channels_redis.core.RedisChannelLayer',
         'CONFIG': {
             'hosts': [REDIS_URL],
+            'prefix': 'detex:channels',
         },
     },
 }
