@@ -212,6 +212,7 @@ SESSION_CACHE_ALIAS = 'sessions'
 # CELERY
 # ══════════════════════════════════════════
 CELERY_BROKER_URL = redis_url_for_database(REDIS_URL, 0, REDIS_SUPPORTS_DB_INDEXES)
+CELERY_BROKER_CONNECTION_RETRY_ON_STARTUP = True
 CELERY_BROKER_TRANSPORT_OPTIONS = (
     {} if REDIS_SUPPORTS_DB_INDEXES else {'global_keyprefix': 'detex:celery:'}
 )
