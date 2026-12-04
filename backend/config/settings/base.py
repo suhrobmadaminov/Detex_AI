@@ -6,6 +6,7 @@ Common settings shared across all environments (development, production, testing
 
 import logging
 import os
+import ssl
 from datetime import timedelta
 from pathlib import Path
 
@@ -213,6 +214,8 @@ SESSION_CACHE_ALIAS = 'sessions'
 # ══════════════════════════════════════════
 CELERY_BROKER_URL = redis_url_for_database(REDIS_URL, 0, REDIS_SUPPORTS_DB_INDEXES)
 CELERY_BROKER_CONNECTION_RETRY_ON_STARTUP = True
+if REDIS_URL.startswith('rediss://'):
+    CELERY_BROKER_USE_SSL = {'ssl_cert_reqs': ssl.CERT_REQUIRED}
 CELERY_BROKER_TRANSPORT_OPTIONS = (
     {} if REDIS_SUPPORTS_DB_INDEXES else {'global_keyprefix': 'detex:celery:'}
 )
