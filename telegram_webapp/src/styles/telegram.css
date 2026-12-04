@@ -1,0 +1,395 @@
+/* ── Telegram Theme Variables ────────────────────────────────────────── */
+
+:root {
+  --tg-bg: var(--tg-theme-bg-color, #ffffff);
+  --tg-text: var(--tg-theme-text-color, #000000);
+  --tg-hint: var(--tg-theme-hint-color, #999999);
+  --tg-link: var(--tg-theme-link-color, #2481cc);
+  --tg-btn: var(--tg-theme-button-color, #2481cc);
+  --tg-btn-text: var(--tg-theme-button-text-color, #ffffff);
+  --tg-secondary-bg: var(--tg-theme-secondary-bg-color, #f0f0f0);
+}
+
+/* ── Reset & Base ───────────────────────────────────────────────────── */
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+  background-color: var(--tg-bg);
+  color: var(--tg-text);
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* ── App Layout ─────────────────────────────────────────────────────── */
+
+.tg-app {
+  padding-bottom: env(safe-area-inset-bottom, 0);
+}
+
+.tg-content {
+  padding: 16px;
+}
+
+/* ── Tabs ───────────────────────────────────────────────────────────── */
+
+.tg-tabs {
+  display: flex;
+  background-color: var(--tg-secondary-bg);
+  padding: 4px;
+  gap: 4px;
+  position: sticky;
+  top: 0;
+  z-index: 10;
+}
+
+.tg-tab {
+  flex: 1;
+  padding: 10px 8px;
+  border: none;
+  background: transparent;
+  color: var(--tg-hint);
+  font-size: 14px;
+  font-weight: 500;
+  cursor: pointer;
+  border-radius: 8px;
+  transition: all 0.2s ease;
+}
+
+.tg-tab--active {
+  background-color: var(--tg-bg);
+  color: var(--tg-text);
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+}
+
+/* ── Typography ─────────────────────────────────────────────────────── */
+
+.tg-heading {
+  font-size: 20px;
+  font-weight: 700;
+  color: var(--tg-text);
+  margin-bottom: 4px;
+}
+
+.tg-subheading {
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--tg-text);
+  margin-bottom: 8px;
+  margin-top: 16px;
+}
+
+.tg-hint {
+  font-size: 13px;
+  color: var(--tg-hint);
+  margin-bottom: 16px;
+}
+
+/* ── Form Elements ──────────────────────────────────────────────────── */
+
+.tg-textarea {
+  width: 100%;
+  padding: 12px;
+  border: 1px solid var(--tg-secondary-bg);
+  border-radius: 12px;
+  background-color: var(--tg-secondary-bg);
+  color: var(--tg-text);
+  font-size: 14px;
+  line-height: 1.5;
+  resize: vertical;
+  font-family: inherit;
+  transition: border-color 0.2s ease;
+}
+
+.tg-textarea:focus {
+  outline: none;
+  border-color: var(--tg-btn);
+}
+
+.tg-textarea::placeholder {
+  color: var(--tg-hint);
+}
+
+.tg-textarea:disabled {
+  opacity: 0.6;
+}
+
+/* ── Meta / Word Count ──────────────────────────────────────────────── */
+
+.tg-meta {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: 8px;
+  font-size: 12px;
+  color: var(--tg-hint);
+}
+
+.tg-warning {
+  color: #e67e22;
+  font-weight: 500;
+}
+
+/* ── Buttons ────────────────────────────────────────────────────────── */
+
+.tg-button {
+  display: block;
+  width: 100%;
+  padding: 12px 20px;
+  margin-top: 12px;
+  border: none;
+  border-radius: 12px;
+  background-color: var(--tg-btn);
+  color: var(--tg-btn-text);
+  font-size: 15px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: opacity 0.2s ease;
+}
+
+.tg-button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.tg-button:active:not(:disabled) {
+  opacity: 0.8;
+}
+
+.tg-button--secondary {
+  background-color: var(--tg-secondary-bg);
+  color: var(--tg-text);
+}
+
+/* ── Loading ────────────────────────────────────────────────────────── */
+
+.tg-loading {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  padding: 24px;
+  font-size: 14px;
+  color: var(--tg-hint);
+}
+
+.tg-spinner {
+  width: 20px;
+  height: 20px;
+  border: 2px solid var(--tg-secondary-bg);
+  border-top-color: var(--tg-btn);
+  border-radius: 50%;
+  animation: tg-spin 0.8s linear infinite;
+}
+
+@keyframes tg-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* ── Error ──────────────────────────────────────────────────────────── */
+
+.tg-error {
+  margin-top: 12px;
+  padding: 12px;
+  background-color: rgba(231, 76, 60, 0.1);
+  border-radius: 10px;
+  color: #e74c3c;
+  font-size: 13px;
+  text-align: center;
+}
+
+/* ── Result Section ─────────────────────────────────────────────────── */
+
+.tg-result {
+  margin-top: 20px;
+}
+
+.tg-result-section {
+  margin-top: 20px;
+}
+
+.tg-output-box {
+  padding: 12px;
+  background-color: var(--tg-secondary-bg);
+  border-radius: 12px;
+  font-size: 14px;
+  line-height: 1.6;
+  white-space: pre-wrap;
+}
+
+.tg-actions {
+  display: flex;
+  gap: 8px;
+  margin-top: 12px;
+}
+
+.tg-actions .tg-button {
+  flex: 1;
+}
+
+/* ── Score Circle ───────────────────────────────────────────────────── */
+
+.tg-score-container {
+  display: flex;
+  justify-content: center;
+  margin-bottom: 16px;
+}
+
+.tg-score-circle {
+  width: 120px;
+  height: 120px;
+  border-radius: 50%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  border: 6px solid;
+}
+
+.tg-score--ai {
+  border-color: #e74c3c;
+}
+
+.tg-score--mixed {
+  border-color: #f39c12;
+}
+
+.tg-score--human {
+  border-color: #27ae60;
+}
+
+.tg-score-value {
+  font-size: 28px;
+  font-weight: 700;
+}
+
+.tg-score-label {
+  font-size: 12px;
+  color: var(--tg-hint);
+}
+
+/* ── Badges ─────────────────────────────────────────────────────────── */
+
+.tg-badges {
+  display: flex;
+  justify-content: center;
+  gap: 8px;
+  margin-bottom: 16px;
+  flex-wrap: wrap;
+}
+
+.tg-badge {
+  display: inline-block;
+  padding: 4px 12px;
+  border-radius: 20px;
+  font-size: 12px;
+  font-weight: 600;
+  text-transform: capitalize;
+}
+
+.tg-badge--ai {
+  background-color: rgba(231, 76, 60, 0.15);
+  color: #e74c3c;
+}
+
+.tg-badge--mixed {
+  background-color: rgba(243, 156, 18, 0.15);
+  color: #f39c12;
+}
+
+.tg-badge--human {
+  background-color: rgba(39, 174, 96, 0.15);
+  color: #27ae60;
+}
+
+.tg-badge--success {
+  background-color: rgba(39, 174, 96, 0.15);
+  color: #27ae60;
+}
+
+.tg-badge--warning {
+  background-color: rgba(243, 156, 18, 0.15);
+  color: #f39c12;
+}
+
+/* ── Sentence Heatmap ───────────────────────────────────────────────── */
+
+.tg-heatmap {
+  margin-top: 16px;
+}
+
+.tg-heatmap-content {
+  padding: 12px;
+  background-color: var(--tg-secondary-bg);
+  border-radius: 12px;
+  line-height: 1.8;
+  max-height: 250px;
+  overflow-y: auto;
+}
+
+.tg-sentence {
+  padding: 1px 3px;
+  border-radius: 3px;
+}
+
+.tg-sentence--ai {
+  background-color: rgba(231, 76, 60, 0.2);
+}
+
+.tg-sentence--mixed {
+  background-color: rgba(243, 156, 18, 0.2);
+}
+
+.tg-sentence--human {
+  background-color: rgba(39, 174, 96, 0.15);
+}
+
+/* ── Dashboard ──────────────────────────────────────────────────────── */
+
+.tg-dashboard {
+  padding: 0;
+}
+
+.tg-stats-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+  margin-top: 12px;
+}
+
+.tg-stat-card {
+  background-color: var(--tg-secondary-bg);
+  border-radius: 12px;
+  padding: 14px;
+  display: flex;
+  flex-direction: column;
+}
+
+.tg-stat-value {
+  font-size: 22px;
+  font-weight: 700;
+  color: var(--tg-text);
+}
+
+.tg-stat-label {
+  font-size: 12px;
+  color: var(--tg-hint);
+  margin-top: 2px;
+}
+
+.tg-empty-state {
+  text-align: center;
+  padding: 32px 16px;
+  color: var(--tg-hint);
+  font-size: 14px;
+  background-color: var(--tg-secondary-bg);
+  border-radius: 12px;
+  margin-top: 8px;
+}

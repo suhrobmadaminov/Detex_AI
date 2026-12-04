@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Detex</title>
+  <link rel="stylesheet" href="popup.css" />
+</head>
+<body>
+  <div class="popup">
+    <!-- Header -->
+    <div class="header">
+      <div class="logo">
+        <img src="../icons/icon32.png" alt="Detex" />
+        <span class="logo-text">Detex</span>
+      </div>
+      <div class="auth-status" id="authStatus">
+        <span class="dot"></span>
+        <span id="authLabel">Not logged in</span>
+      </div>
+    </div>
+
+    <!-- Login Section (shown when not authenticated) -->
+    <div id="loginSection" class="section">
+      <p class="info-text">Log in to start scanning text for AI content.</p>
+      <button class="btn btn-primary" id="loginBtn">Log in at detex.ai</button>
+    </div>
+
+    <!-- Scan Section (shown when authenticated) -->
+    <div id="scanSection" class="section hidden">
+      <textarea
+        id="scanInput"
+        placeholder="Paste text here to scan for AI content..."
+        rows="6"
+      ></textarea>
+      <div class="input-footer">
+        <span class="word-count" id="wordCount">0 words</span>
+        <button class="btn btn-primary" id="scanBtn" disabled>Scan</button>
+      </div>
+    </div>
+
+    <!-- Result Section -->
+    <div id="resultSection" class="section hidden">
+      <div class="result-card">
+        <div class="score-circle" id="scoreCircle">
+          <span class="score-value" id="scoreValue">0%</span>
+        </div>
+        <div class="result-label" id="resultLabel">—</div>
+        <div class="result-confidence" id="resultConfidence">—</div>
+      </div>
+      <div class="result-actions">
+        <button class="btn btn-outline" id="humanizeBtn">Humanize</button>
+        <button class="btn btn-outline" id="newScanBtn">New Scan</button>
+      </div>
+    </div>
+
+    <!-- Loading -->
+    <div id="loadingSection" class="section hidden">
+      <div class="spinner"></div>
+      <p class="loading-text">Analyzing text...</p>
+    </div>
+
+    <!-- Footer -->
+    <div class="footer">
+      <a href="https://detex.ai" target="_blank">detex.ai</a>
+      <span>v1.0.0</span>
+    </div>
+  </div>
+  <script src="popup.js"></script>
+</body>
+</html>

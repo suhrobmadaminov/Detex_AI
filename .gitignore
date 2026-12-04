@@ -1,0 +1,110 @@
+# ═══════════════════════════════
+# Python
+# ═══════════════════════════════
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+*.egg
+*.egg-info/
+dist/
+build/
+eggs/
+*.manifest
+*.spec
+pip-log.txt
+pip-delete-this-directory.txt
+htmlcov/
+.tox/
+.nox/
+.coverage
+.coverage.*
+.cache
+nosetests.xml
+coverage.xml
+*.cover
+*.py,cover
+.hypothesis/
+.pytest_cache/
+*.mo
+*.pot
+
+# ═══════════════════════════════
+# Django
+# ═══════════════════════════════
+*.log
+local_settings.py
+db.sqlite3
+db.sqlite3-journal
+media/
+staticfiles/
+*.pyc
+
+# ═══════════════════════════════
+# Node / Frontend
+# ═══════════════════════════════
+node_modules/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+.pnp
+.pnp.js
+
+# ═══════════════════════════════
+# Build outputs
+# ═══════════════════════════════
+frontend/dist/
+telegram_webapp/dist/
+*.tsbuildinfo
+
+# ═══════════════════════════════
+# Environment
+# ═══════════════════════════════
+.env
+.env.local
+.env.*.local
+!.env.example
+
+# ═══════════════════════════════
+# IDE
+# ═══════════════════════════════
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+.project
+.classpath
+.settings/
+
+# ═══════════════════════════════
+# OS
+# ═══════════════════════════════
+.DS_Store
+Thumbs.db
+ehthumbs.db
+Desktop.ini
+
+# ═══════════════════════════════
+# Docker
+# ═══════════════════════════════
+docker-compose.override.yml
+
+# ═══════════════════════════════
+# ML Models (large files)
+# ═══════════════════════════════
+*.pt
+*.pth
+*.bin
+*.onnx
+*.safetensors
+ml_services/*/models/*.bin
+ml_services/*/models/*.pt
+
+# ═══════════════════════════════
+# Misc
+# ═══════════════════════════════
+*.bak
+*.tmp
+*.temp
+.mypy_cache/

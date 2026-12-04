@@ -1,0 +1,33 @@
+{
+  "dashboard": {
+    "title": "Detex — Business Metrics",
+    "uid": "detex-business",
+    "timezone": "utc",
+    "panels": [
+      {
+        "title": "Daily Active Users",
+        "type": "timeseries",
+        "gridPos": {"h": 8, "w": 12, "x": 0, "y": 0},
+        "targets": [{"expr": "detex_active_users"}]
+      },
+      {
+        "title": "Scans per Day",
+        "type": "timeseries",
+        "gridPos": {"h": 8, "w": 12, "x": 12, "y": 0},
+        "targets": [{"expr": "sum(increase(detex_scans_total[24h]))"}]
+      },
+      {
+        "title": "Humanizations per Day",
+        "type": "timeseries",
+        "gridPos": {"h": 8, "w": 12, "x": 0, "y": 8},
+        "targets": [{"expr": "sum(increase(detex_humanize_total[24h]))"}]
+      },
+      {
+        "title": "API Requests per Day",
+        "type": "stat",
+        "gridPos": {"h": 8, "w": 12, "x": 12, "y": 8},
+        "targets": [{"expr": "sum(increase(detex_api_requests_total[24h]))"}]
+      }
+    ]
+  }
+}

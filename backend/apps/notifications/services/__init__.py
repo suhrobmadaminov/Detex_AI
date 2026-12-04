@@ -1,0 +1,1 @@
+"""Detex — Notification services package."""

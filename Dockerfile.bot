@@ -1,0 +1,27 @@
+# ═══════════════════════════════════════
+# Detex Telegram Bot — Dockerfile
+# ═══════════════════════════════════════
+
+FROM python:3.13-slim
+
+RUN apt-get update && apt-get install -y --no-install-recommends \
+    curl \
+    && rm -rf /var/lib/apt/lists/*
+
+RUN groupadd -r detex && useradd -r -g detex -d /app -s /sbin/nologin detex
+
+WORKDIR /app
+
+COPY telegram_bot/requirements.txt requirements.txt
+RUN pip install --no-cache-dir -r requirements.txt
+
+COPY telegram_bot/ telegram_bot/
+
+RUN chown -R detex:detex /app
+
+USER detex
+
+ENV PYTHONUNBUFFERED=1 \
+    PYTHONDONTWRITEBYTECODE=1
+
+CMD ["python", "-m", "telegram_bot.bot"]

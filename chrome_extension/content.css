@@ -1,0 +1,30 @@
+/* Detex Chrome Extension — Content Script Styles */
+
+.detex-highlight {
+  transition: background-color 0.2s ease;
+  position: relative;
+}
+
+.detex-highlight:hover {
+  opacity: 0.8;
+}
+
+.detex-sidebar {
+  position: fixed;
+  top: 0;
+  right: 0;
+  width: 320px;
+  height: 100vh;
+  background: #ffffff;
+  border-left: 1px solid #e2e8f0;
+  box-shadow: -4px 0 12px rgba(0, 0, 0, 0.08);
+  z-index: 999999;
+  overflow-y: auto;
+  font-family: 'Inter', -apple-system, sans-serif;
+  padding: 16px;
+  transition: transform 0.3s ease;
+}
+
+.detex-sidebar.hidden {
+  transform: translateX(100%);
+}

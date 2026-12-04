@@ -1,0 +1,45 @@
+{
+  "dashboard": {
+    "title": "Detex — Application Performance",
+    "uid": "detex-app",
+    "timezone": "utc",
+    "panels": [
+      {
+        "title": "Request Rate (req/s)",
+        "type": "timeseries",
+        "gridPos": {"h": 8, "w": 12, "x": 0, "y": 0},
+        "targets": [{"expr": "rate(detex_api_requests_total[5m])", "legendFormat": "{{endpoint}}"}]
+      },
+      {
+        "title": "Response Latency (p95)",
+        "type": "timeseries",
+        "gridPos": {"h": 8, "w": 12, "x": 12, "y": 0},
+        "targets": [{"expr": "histogram_quantile(0.95, rate(detex_api_latency_seconds_bucket[5m]))", "legendFormat": "p95"}]
+      },
+      {
+        "title": "Error Rate",
+        "type": "stat",
+        "gridPos": {"h": 4, "w": 6, "x": 0, "y": 8},
+        "targets": [{"expr": "rate(detex_errors_total[5m])"}]
+      },
+      {
+        "title": "Active Users",
+        "type": "stat",
+        "gridPos": {"h": 4, "w": 6, "x": 6, "y": 8},
+        "targets": [{"expr": "detex_active_users"}]
+      },
+      {
+        "title": "Scans Total",
+        "type": "stat",
+        "gridPos": {"h": 4, "w": 6, "x": 12, "y": 8},
+        "targets": [{"expr": "sum(increase(detex_scans_total[24h]))"}]
+      },
+      {
+        "title": "Queue Size",
+        "type": "stat",
+        "gridPos": {"h": 4, "w": 6, "x": 18, "y": 8},
+        "targets": [{"expr": "detex_queue_size", "legendFormat": "{{queue}}"}]
+      }
+    ]
+  }
+}

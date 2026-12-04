@@ -1,0 +1,33 @@
+{
+  "dashboard": {
+    "title": "Detex — ML Pipeline",
+    "uid": "detex-ml",
+    "timezone": "utc",
+    "panels": [
+      {
+        "title": "Inference Time by Layer",
+        "type": "timeseries",
+        "gridPos": {"h": 8, "w": 12, "x": 0, "y": 0},
+        "targets": [{"expr": "histogram_quantile(0.95, rate(detex_ml_inference_seconds_bucket[5m]))", "legendFormat": "{{layer}}"}]
+      },
+      {
+        "title": "GPU Memory Usage",
+        "type": "gauge",
+        "gridPos": {"h": 8, "w": 12, "x": 12, "y": 0},
+        "targets": [{"expr": "detex_gpu_memory_bytes / 1e9", "legendFormat": "{{device}}"}]
+      },
+      {
+        "title": "Scan Duration Distribution",
+        "type": "histogram",
+        "gridPos": {"h": 8, "w": 12, "x": 0, "y": 8},
+        "targets": [{"expr": "detex_scan_duration_seconds_bucket"}]
+      },
+      {
+        "title": "Scans by Classification",
+        "type": "piechart",
+        "gridPos": {"h": 8, "w": 12, "x": 12, "y": 8},
+        "targets": [{"expr": "sum by (classification) (increase(detex_scans_total[24h]))"}]
+      }
+    ]
+  }
+}

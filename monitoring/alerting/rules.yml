@@ -1,0 +1,83 @@
+groups:
+  - name: detex-alerts
+    rules:
+      - alert: HighErrorRate
+        expr: rate(detex_errors_total[5m]) > 0.1
+        for: 5m
+        labels:
+          severity: critical
+        annotations:
+          summary: "High error rate detected"
+          description: "Error rate is {{ $value }} errors/sec for the last 5 minutes."
+
+      - alert: SlowInference
+        expr: histogram_quantile(0.95, rate(detex_ml_inference_seconds_bucket[5m])) > 10
+        for: 10m
+        labels:
+          severity: warning
+        annotations:
+          summary: "ML inference is slow"
+          description: "P95 inference time is {{ $value }}s (threshold: 10s)."
+
+      - alert: HighQueueDepth
+        expr: detex_queue_size > 100
+        for: 5m
+        labels:
+          severity: warning
+        annotations:
+          summary: "Celery queue depth is high"
+          description: "Queue {{ $labels.queue }} has {{ $value }} pending tasks."
+
+      - alert: HighMemoryUsage
+        expr: process_resident_memory_bytes / 1e9 > 12
+        for: 10m
+        labels:
+          severity: warning
+        annotations:
+          summary: "High memory usage"
+          description: "Process memory is {{ $value }}GB."
+
+      - alert: ServiceDown
+        expr: up == 0
+        for: 2m
+        labels:
+          severity: critical
+        annotations:
+          summary: "Service is down"
+          description: "{{ $labels.job }} is not responding."
+
+      - alert: GPUMemoryHigh
+        expr: detex_gpu_memory_bytes / 1e9 > 35
+        for: 5m
+        labels:
+          severity: warning
+        annotations:
+          summary: "GPU memory usage is high"
+          description: "GPU memory at {{ $value }}GB."
+
+      - alert: HighFailedAuthRate
+        expr: rate(nginx_http_requests_total{status="401"}[5m]) > 0.5
+        for: 5m
+        labels:
+          severity: warning
+        annotations:
+          summary: "High rate of failed authentication attempts"
+          description: "401 responses are at {{ $value }}/sec for the last 5 minutes. Possible brute-force attack."
+
+      - alert: UnusualDataTransferRate
+        expr: rate(nginx_http_response_bytes_total[5m]) > 50e6
+        for: 5m
+        labels:
+          severity: warning
+        annotations:
+          summary: "Unusual data transfer rate detected"
+          description: "Data transfer rate is {{ $value | humanize }}B/sec. Possible data exfiltration."
+
+      - alert: HighServerErrorRate
+        expr: rate(nginx_http_requests_total{status=~"5.."}[5m]) / rate(nginx_http_requests_total[5m]) > 0.01
+        for: 5m
+        labels:
+          severity: warning
+        annotations:
+          summary: "High server error rate (5xx > 1%)"
+          description: "5xx error rate is {{ $value | humanizePercentage }} of all requests."

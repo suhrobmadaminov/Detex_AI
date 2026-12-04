@@ -1,0 +1,116 @@
+@import "tailwindcss";
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap');
+
+@theme {
+  /* Primary (Indigo) */
+  --color-primary-50: #EEF2FF;
+  --color-primary-100: #E0E7FF;
+  --color-primary-200: #C7D2FE;
+  --color-primary-300: #A5B4FC;
+  --color-primary-400: #818CF8;
+  --color-primary-500: #6366F1;
+  --color-primary-600: #5B4ED6;
+  --color-primary-700: #4F46E5;
+  --color-primary-800: #4338CA;
+  --color-primary-900: #3730A3;
+
+  /* Semantic colors */
+  --color-human: #10B981;
+  --color-human-light: #D1FAE5;
+  --color-human-dark: #065F46;
+
+  --color-ai: #EF4444;
+  --color-ai-light: #FEE2E2;
+  --color-ai-dark: #991B1B;
+
+  --color-mixed: #F59E0B;
+  --color-mixed-light: #FEF3C7;
+  --color-mixed-dark: #92400E;
+
+  --color-paraphrased: #8B5CF6;
+  --color-paraphrased-light: #EDE9FE;
+  --color-paraphrased-dark: #5B21B6;
+
+  --color-navy: #0F1B2D;
+
+  /* Fonts */
+  --font-sans: 'Inter', system-ui, -apple-system, sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, monospace;
+}
+
+/* ═══════════════════════════════════
+   LIGHT MODE (default)
+   ═══════════════════════════════════ */
+:root,
+.light {
+  --color-surface: #FFFFFF;
+  --color-surface-elevated: #FFFFFF;
+  --color-background: #F8FAFC;
+  --color-border: #E2E8F0;
+  --color-border-light: #F1F5F9;
+  --color-text-primary: #0F172A;
+  --color-text-secondary: #475569;
+  --color-text-muted: #94A3B8;
+  --color-hover: #F1F5F9;
+  --color-input-bg: #FFFFFF;
+  color-scheme: light;
+}
+
+/* ═══════════════════════════════════
+   DARK MODE
+   ═══════════════════════════════════ */
+.dark {
+  --color-surface: #1E293B;
+  --color-surface-elevated: #273549;
+  --color-background: #0F172A;
+  --color-border: #334155;
+  --color-border-light: #1E293B;
+  --color-text-primary: #F1F5F9;
+  --color-text-secondary: #CBD5E1;
+  --color-text-muted: #64748B;
+  --color-hover: #334155;
+  --color-input-bg: #1E293B;
+  color-scheme: dark;
+}
+
+/* Auto dark for system preference (when no explicit class set) */
+@media (prefers-color-scheme: dark) {
+  :root:not(.light):not(.dark) {
+    --color-surface: #1E293B;
+    --color-surface-elevated: #273549;
+    --color-background: #0F172A;
+    --color-border: #334155;
+    --color-border-light: #1E293B;
+    --color-text-primary: #F1F5F9;
+    --color-text-secondary: #CBD5E1;
+    --color-text-muted: #64748B;
+    --color-hover: #334155;
+    --color-input-bg: #1E293B;
+    color-scheme: dark;
+  }
+}
+
+@layer base {
+  html {
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    scroll-behavior: smooth;
+  }
+
+  body {
+    font-family: var(--font-sans);
+    color: var(--color-text-primary);
+    background-color: var(--color-background);
+    transition: background-color 0.25s ease, color 0.25s ease;
+  }
+
+  /* Scrollbar */
+  ::-webkit-scrollbar { width: 6px; height: 6px; }
+  ::-webkit-scrollbar-track { background: transparent; }
+  ::-webkit-scrollbar-thumb { background: var(--color-border); border-radius: 999px; }
+  ::-webkit-scrollbar-thumb:hover { background: var(--color-text-muted); }
+
+  /* Selection */
+  ::selection { background-color: var(--color-primary-200); color: var(--color-primary-900); }
+  .dark ::selection { background-color: var(--color-primary-800); color: var(--color-primary-100); }
+}

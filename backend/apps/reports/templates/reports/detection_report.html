@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Detex AI Detection Report</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: 'Inter', -apple-system, sans-serif; color: #1e293b; font-size: 14px; line-height: 1.6; }
+        .container { max-width: 800px; margin: 0 auto; padding: 40px; }
+        .header { display: flex; align-items: center; justify-content: space-between; margin-bottom: 32px; padding-bottom: 16px; border-bottom: 2px solid #e2e8f0; }
+        .logo { font-size: 24px; font-weight: 700; color: #6366f1; }
+        .report-date { color: #94a3b8; font-size: 12px; }
+        .score-section { text-align: center; margin: 32px 0; padding: 32px; border-radius: 12px; background: #f8fafc; }
+        .score-circle { width: 120px; height: 120px; border-radius: 50%; display: inline-flex; align-items: center; justify-content: center; font-size: 32px; font-weight: 700; margin-bottom: 12px; }
+        .score-human { border: 6px solid #10b981; color: #065f46; }
+        .score-mixed { border: 6px solid #f59e0b; color: #92400e; }
+        .score-ai { border: 6px solid #ef4444; color: #991b1b; }
+        .classification { font-size: 18px; font-weight: 600; margin: 8px 0; }
+        .confidence { color: #64748b; font-size: 13px; }
+        .section { margin: 24px 0; }
+        .section-title { font-size: 16px; font-weight: 600; margin-bottom: 12px; padding-bottom: 8px; border-bottom: 1px solid #e2e8f0; }
+        .sentence { padding: 4px 6px; border-radius: 4px; display: inline; line-height: 2; }
+        .sent-human { background: rgba(16, 185, 129, 0.15); }
+        .sent-mixed { background: rgba(245, 158, 11, 0.15); }
+        .sent-ai { background: rgba(239, 68, 68, 0.15); }
+        .layer-row { display: flex; justify-content: space-between; padding: 8px 0; border-bottom: 1px solid #f1f5f9; }
+        .layer-name { font-weight: 500; }
+        .layer-score { font-weight: 600; }
+        .legend { display: flex; gap: 16px; margin-top: 12px; font-size: 12px; color: #64748b; }
+        .legend-item { display: flex; align-items: center; gap: 6px; }
+        .legend-dot { width: 12px; height: 12px; border-radius: 3px; }
+        .footer { margin-top: 40px; padding-top: 16px; border-top: 1px solid #e2e8f0; text-align: center; color: #94a3b8; font-size: 11px; }
+        .word-highlight { text-decoration: underline; text-decoration-color: #8b5cf6; text-decoration-style: wavy; }
+        .metadata { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin: 16px 0; }
+        .meta-item { padding: 12px; background: #f8fafc; border-radius: 8px; }
+        .meta-label { font-size: 11px; color: #94a3b8; text-transform: uppercase; letter-spacing: 0.05em; }
+        .meta-value { font-size: 16px; font-weight: 600; margin-top: 4px; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <div class="logo">Detex</div>
+            <div class="report-date">
+                Report generated: {{ generated_at }}<br>
+                Scan ID: {{ scan_id }}
+            </div>
+        </div>
+
+        <div class="score-section">
+            <div class="score-circle {% if ai_percentage <= 30 %}score-human{% elif ai_percentage <= 60 %}score-mixed{% else %}score-ai{% endif %}">
+                {{ ai_percentage }}%
+            </div>
+            <div class="classification">{{ classification_label }}</div>
+            <div class="confidence">{{ confidence }} confidence · Error rate {{ error_rate }}</div>
+        </div>
+
+        <div class="metadata">
+            <div class="meta-item">
+                <div class="meta-label">Words Analyzed</div>
+                <div class="meta-value">{{ word_count }}</div>
+            </div>
+            <div class="meta-item">
+                <div class="meta-label">Language</div>
+                <div class="meta-value">{{ language }}</div>
+            </div>
+            <div class="meta-item">
+                <div class="meta-label">Processing Time</div>
+                <div class="meta-value">{{ processing_time_ms }}ms</div>
+            </div>
+            <div class="meta-item">
+                <div class="meta-label">Sentences</div>
+                <div class="meta-value">{{ sentence_count }}</div>
+            </div>
+        </div>
+
+        <div class="section">
+            <div class="section-title">Sentence Analysis</div>
+            <div>
+                {% for sent in sentence_scores %}
+                <span class="sentence {% if sent.score <= 0.3 %}sent-human{% elif sent.score <= 0.7 %}sent-mixed{% else %}sent-ai{% endif %}">{{ sent.text }}</span>
+                {% endfor %}
+            </div>
+            <div class="legend">
+                <div class="legend-item"><div class="legend-dot" style="background: rgba(16, 185, 129, 0.3)"></div> Human</div>
+                <div class="legend-item"><div class="legend-dot" style="background: rgba(245, 158, 11, 0.3)"></div> Mixed</div>
+                <div class="legend-item"><div class="legend-dot" style="background: rgba(239, 68, 68, 0.3)"></div> AI</div>
+            </div>
+        </div>
+
+        <div class="section">
+            <div class="section-title">Layer Breakdown</div>
+            {% for layer_name, layer_data in layer_details.items %}
+            <div class="layer-row">
+                <span class="layer-name">{{ layer_name|title }}</span>
+                <span class="layer-score">{{ layer_data.score|floatformat:1 }}%</span>
+            </div>
+            {% endfor %}
+        </div>
+
+        {% if word_highlights %}
+        <div class="section">
+            <div class="section-title">AI Vocabulary Highlights</div>
+            <p style="color: #64748b; font-size: 13px; margin-bottom: 8px;">
+                Words that appear significantly more often in AI-generated text:
+            </p>
+            {% for highlight in word_highlights %}
+            <span class="word-highlight">{{ highlight.word }}</span> ({{ highlight.ai_probability|floatformat:0 }}%){% if not forloop.last %}, {% endif %}
+            {% endfor %}
+        </div>
+        {% endif %}
+
+        <div class="footer">
+            <p>Generated by Detex — The Gold Standard in AI Detection</p>
+            <p>detex.ai · This report is for informational purposes only.</p>
+        </div>
+    </div>
+</body>
+</html>
