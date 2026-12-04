@@ -24,7 +24,7 @@ export interface APIKeyUsage {
 
 // ── API calls ────────────────────────────────────────────────────────────────
 
-const API_KEYS = '/v1/api-keys';
+const API_KEYS = '/api-keys';
 
 export async function createAPIKey(name: string): Promise<APIKey> {
   const res = await apiClient.post<APIKey>(`${API_KEYS}/`, { name });

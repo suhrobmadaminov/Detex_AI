@@ -39,7 +39,7 @@ export interface FactCheckResult {
 
 // ── API calls ────────────────────────────────────────────────────────────────
 
-const PLAGIARISM = '/v1/plagiarism';
+const PLAGIARISM = '/plagiarism';
 
 export async function checkPlagiarism(text: string): Promise<PlagiarismResult> {
   const res = await apiClient.post<PlagiarismResult>(`${PLAGIARISM}/check/`, { text });
@@ -47,16 +47,21 @@ export async function checkPlagiarism(text: string): Promise<PlagiarismResult> {
 }
 
 export async function getPlagiarismResult(id: string): Promise<PlagiarismResult> {
-  const res = await apiClient.get<PlagiarismResult>(`${PLAGIARISM}/check/${id}/`);
+  const res = await apiClient.get<PlagiarismResult>(`${PLAGIARISM}/results/${id}/`);
   return res.data;
 }
 
 export async function checkFacts(text: string): Promise<FactCheckResult> {
-  const res = await apiClient.post<FactCheckResult>(`${PLAGIARISM}/fact-check/`, { text });
+  const res = await apiClient.post<FactCheckResult>(
+    `${PLAGIARISM}/factcheck/check/`,
+    { text },
+  );
   return res.data;
 }
 
 export async function getFactCheckResult(id: string): Promise<FactCheckResult> {
-  const res = await apiClient.get<FactCheckResult>(`${PLAGIARISM}/fact-check/${id}/`);
+  const res = await apiClient.get<FactCheckResult>(
+    `${PLAGIARISM}/factcheck/results/${id}/`,
+  );
   return res.data;
 }

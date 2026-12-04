@@ -8,7 +8,7 @@ import type {
   AuthResponse,
 } from '@/api/types';
 
-const api = axios.create({ baseURL: '/api' });
+const api = axios.create({ baseURL: '/api/v1' });
 
 export function useAuth() {
   const queryClient = useQueryClient();
@@ -17,7 +17,7 @@ export function useAuth() {
 
   const loginMutation = useMutation({
     mutationFn: async (data: LoginRequest): Promise<AuthResponse> => {
-      const res = await api.post<AuthResponse>('/auth/login', data);
+      const res = await api.post<AuthResponse>('/auth/login/', data);
       return res.data;
     },
     onSuccess: (data) => {
@@ -28,7 +28,7 @@ export function useAuth() {
 
   const registerMutation = useMutation({
     mutationFn: async (data: RegisterRequest): Promise<AuthResponse> => {
-      const res = await api.post<AuthResponse>('/auth/register', data);
+      const res = await api.post<AuthResponse>('/auth/register/', data);
       return res.data;
     },
     onSuccess: (data) => {

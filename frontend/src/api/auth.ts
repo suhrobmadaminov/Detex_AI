@@ -48,7 +48,7 @@ export async function updateProfile(
 export async function changePassword(
   data: ChangePasswordRequest,
 ): Promise<void> {
-  await apiClient.post(`${AUTH}/change-password/`, data);
+  await apiClient.post(`${AUTH}/me/password/`, data);
 }
 
 export async function forgotPassword(email: string): Promise<void> {

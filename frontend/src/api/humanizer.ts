@@ -35,7 +35,7 @@ export interface StyleFingerprint {
 
 // ── API calls ────────────────────────────────────────────────────────────────
 
-const HUMANIZER = '/v1/humanizer';
+const HUMANIZER = '/humanizer';
 
 export async function humanizeText(data: HumanizeRequest): Promise<HumanizeResult> {
   const res = await apiClient.post<HumanizeResult>(`${HUMANIZER}/text/`, data);
@@ -43,7 +43,7 @@ export async function humanizeText(data: HumanizeRequest): Promise<HumanizeResul
 }
 
 export async function getHumanizeResult(id: string): Promise<HumanizeResult> {
-  const res = await apiClient.get<HumanizeResult>(`${HUMANIZER}/text/${id}/`);
+  const res = await apiClient.get<HumanizeResult>(`${HUMANIZER}/requests/${id}/`);
   return res.data;
 }
 
@@ -51,14 +51,14 @@ export async function getHumanizeHistory(
   params?: PaginationParams,
 ): Promise<PaginatedResponse<HumanizeResult>> {
   const res = await apiClient.get<PaginatedResponse<HumanizeResult>>(
-    `${HUMANIZER}/history/`,
+    `${HUMANIZER}/requests/`,
     { params },
   );
   return res.data;
 }
 
 export async function uploadStyleSamples(texts: string[]): Promise<StyleFingerprint> {
-  const res = await apiClient.post<StyleFingerprint>(`${HUMANIZER}/style/samples/`, {
+  const res = await apiClient.post<StyleFingerprint>(`${HUMANIZER}/style/upload/`, {
     texts,
   });
   return res.data;

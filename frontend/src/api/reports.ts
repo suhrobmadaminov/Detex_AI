@@ -31,10 +31,13 @@ export interface CreateCertificateRequest {
 
 // ── API calls ────────────────────────────────────────────────────────────────
 
-const REPORTS = '/v1/reports';
+const REPORTS = '/reports';
 
 export async function generateReport(scanId: string): Promise<Report> {
-  const res = await apiClient.post<Report>(`${REPORTS}/`, { scan_id: scanId });
+  const res = await apiClient.post<Report>(
+    `${REPORTS}/generate/${scanId}/`,
+    { scan_id: scanId },
+  );
   return res.data;
 }
 
@@ -51,11 +54,11 @@ export async function shareReport(id: string): Promise<{ share_url: string }> {
 }
 
 export async function verifyCertificate(hash: string): Promise<Certificate> {
-  const res = await apiClient.get<Certificate>(`${REPORTS}/certificates/verify/${hash}/`);
+  const res = await apiClient.get<Certificate>(`${REPORTS}/verify/${hash}/`);
   return res.data;
 }
 
 export async function createCertificate(data: CreateCertificateRequest): Promise<Certificate> {
-  const res = await apiClient.post<Certificate>(`${REPORTS}/certificates/`, data);
+  const res = await apiClient.post<Certificate>(`${REPORTS}/certificate/`, data);
   return res.data;
 }

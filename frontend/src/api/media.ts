@@ -31,7 +31,7 @@ export interface MediaScan {
 
 // ── API calls ────────────────────────────────────────────────────────────────
 
-const MEDIA = '/v1/media';
+const MEDIA = '/media';
 
 async function uploadMedia(endpoint: string, file: File): Promise<MediaScan> {
   const formData = new FormData();

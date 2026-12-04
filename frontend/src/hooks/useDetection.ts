@@ -4,7 +4,7 @@ import { useAuthStore } from '@/store/useAuthStore';
 import { useScanStore } from '@/store/useScanStore';
 import type { Scan, ScanResult } from '@/api/types';
 
-const api = axios.create({ baseURL: '/api' });
+const api = axios.create({ baseURL: '/api/v1' });
 
 api.interceptors.request.use((config) => {
   const tokens = useAuthStore.getState().tokens;
@@ -27,7 +27,10 @@ export function useDetection() {
       text: string;
       language: string;
     }): Promise<Scan> => {
-      const res = await api.post<Scan>('/scans', { text, language });
+      const res = await api.post<Scan>('/detection/scan/text/', {
+        text,
+        language,
+      });
       return res.data;
     },
     onMutate: () => {
@@ -47,7 +50,7 @@ export function useDetection() {
     queryKey: ['scanResult', currentScan?.id],
     queryFn: async () => {
       const res = await api.get<ScanResult>(
-        `/scans/${currentScan!.id}/result`,
+        `/detection/scans/${currentScan!.id}/result/`,
       );
       return res.data;
     },

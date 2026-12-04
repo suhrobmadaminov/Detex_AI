@@ -26,7 +26,7 @@ export interface NotificationPreferences {
 
 // ── API calls ────────────────────────────────────────────────────────────────
 
-const NOTIFICATIONS = '/v1/notifications';
+const NOTIFICATIONS = '/notifications';
 
 export async function getNotifications(
   params?: PaginationParams,
@@ -39,11 +39,11 @@ export async function getNotifications(
 }
 
 export async function markRead(ids: string[]): Promise<void> {
-  await apiClient.post(`${NOTIFICATIONS}/mark-read/`, { ids });
+  await apiClient.post(`${NOTIFICATIONS}/read/`, { ids });
 }
 
 export async function markAllRead(): Promise<void> {
-  await apiClient.post(`${NOTIFICATIONS}/mark-all-read/`);
+  await apiClient.post(`${NOTIFICATIONS}/read-all/`);
 }
 
 export async function getUnreadCount(): Promise<{ count: number }> {

@@ -11,6 +11,16 @@ interface State {
   error: Error | null;
 }
 
+interface SentryClient {
+  captureException: (error: Error, context?: Record<string, unknown>) => void;
+}
+
+declare global {
+  interface Window {
+    Sentry?: SentryClient;
+  }
+}
+
 export class ErrorBoundary extends Component<Props, State> {
   state: State = { hasError: false, error: null };
 
@@ -20,11 +30,10 @@ export class ErrorBoundary extends Component<Props, State> {
 
   componentDidCatch(error: Error, errorInfo: ErrorInfo) {
     // Report to error tracking service if available (e.g. Sentry)
-    if (typeof window !== 'undefined' && (window as Record<string, unknown>).Sentry) {
-      const Sentry = (window as Record<string, unknown>).Sentry as {
-        captureException: (err: Error, ctx?: Record<string, unknown>) => void;
-      };
-      Sentry.captureException(error, { extra: { componentStack: errorInfo.componentStack } });
+    if (typeof window !== 'undefined') {
+      window.Sentry?.captureException(error, {
+        extra: { componentStack: errorInfo.componentStack },
+      });
     }
   }
 

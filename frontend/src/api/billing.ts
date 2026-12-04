@@ -30,12 +30,12 @@ export async function subscribe(
 }
 
 export async function cancelSubscription(): Promise<void> {
-  await apiClient.post(`${BILLING}/subscription/cancel/`);
+  await apiClient.post(`${BILLING}/cancel/`);
 }
 
 export async function upgrade(planId: string): Promise<SubscribeResponse> {
   const res = await apiClient.post<SubscribeResponse>(
-    `${BILLING}/subscription/upgrade/`,
+    `${BILLING}/upgrade/`,
     { plan_id: planId },
   );
   return res.data;
@@ -47,7 +47,7 @@ export async function getInvoices(): Promise<Invoice[]> {
 }
 
 export async function applyPromo(code: string): Promise<PromoResponse> {
-  const res = await apiClient.post<PromoResponse>(`${BILLING}/promo/apply/`, {
+  const res = await apiClient.post<PromoResponse>(`${BILLING}/promo/`, {
     code,
   });
   return res.data;

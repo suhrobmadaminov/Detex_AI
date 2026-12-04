@@ -49,7 +49,7 @@ export interface GEOResult {
 
 // ── API calls ────────────────────────────────────────────────────────────────
 
-const OPTIMIZER = '/v1/optimizer';
+const OPTIMIZER = '/optimizer';
 
 export async function checkReadability(text: string): Promise<ReadabilityScores> {
   const res = await apiClient.post<ReadabilityScores>(`${OPTIMIZER}/readability/`, { text });
