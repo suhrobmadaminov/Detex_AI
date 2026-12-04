@@ -25,6 +25,7 @@ RUN apt-get update && apt-get install -y --no-install-recommends \
     libpq5 \
     ffmpeg \
     curl \
+    supervisor \
     && rm -rf /var/lib/apt/lists/*
 
 RUN groupadd -r detex && useradd -r -g detex -d /app -s /sbin/nologin detex
@@ -48,4 +49,4 @@ ENV PYTHONUNBUFFERED=1 \
     PYTHONDONTWRITEBYTECODE=1 \
     DJANGO_SETTINGS_MODULE=config.settings.production
 
-CMD ["sh", "-c", "python manage.py migrate --noinput && exec gunicorn config.wsgi:application --bind 0.0.0.0:8000 --workers 4 --threads 2 --worker-class gthread --timeout 120"]
+CMD ["sh", "-c", "python manage.py migrate --noinput && exec supervisord -n -c /app/supervisord.conf"]

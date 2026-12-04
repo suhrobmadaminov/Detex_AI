@@ -37,11 +37,11 @@ def check_redis_connection(**kwargs: Any) -> list:
         import redis
         client = redis.from_url(redis_url, socket_connect_timeout=5)
         client.ping()
-        logger.info('Health check: Redis OK (%s)', redis_url)
+        logger.info('Health check: Redis OK')
     except Exception as exc:
         errors.append(
             Warning(
-                f'Cannot connect to Redis: {exc}',
+                f'Cannot connect to Redis ({type(exc).__name__}).',
                 hint='Ensure Redis is running and REDIS_URL is correct.',
                 id='detex.W002',
             )
@@ -69,7 +69,7 @@ def check_elasticsearch_connection(**kwargs: Any) -> list:
         client = Elasticsearch(es_url, request_timeout=5)
         if not client.ping():
             raise ConnectionError('Elasticsearch ping failed')
-        logger.info('Health check: Elasticsearch OK (%s)', es_url)
+        logger.info('Health check: Elasticsearch OK')
     except ImportError:
         errors.append(
             Warning(
@@ -81,7 +81,7 @@ def check_elasticsearch_connection(**kwargs: Any) -> list:
     except Exception as exc:
         errors.append(
             Warning(
-                f'Cannot connect to Elasticsearch: {exc}',
+                f'Cannot connect to Elasticsearch ({type(exc).__name__}).',
                 hint='Ensure Elasticsearch is running and ELASTICSEARCH_URL is correct.',
                 id='detex.W005',
             )
@@ -115,19 +115,19 @@ def check_ml_services(**kwargs: Any) -> list:
             import httpx
             response = httpx.get(f'{url}/health', timeout=5)
             if response.status_code == 200:
-                logger.info('Health check: ML %s service OK (%s)', name, url)
+                logger.info('Health check: ML %s service OK', name)
             else:
                 errors.append(
                     Warning(
                         f'ML {name} service returned status {response.status_code}.',
-                        hint=f'Check that the {name} ML service is running at {url}.',
+                        hint=f'Check the configured URL for the {name} ML service.',
                         id=f'detex.W02{idx}',
                     )
                 )
         except Exception as exc:
             errors.append(
                 Warning(
-                    f'Cannot reach ML {name} service at {url}: {exc}',
+                    f'Cannot reach ML {name} service ({type(exc).__name__}).',
                     hint=f'Ensure the {name} ML service is running. Feature will use fallback mode.',
                     id=f'detex.W03{idx}',
                 )
